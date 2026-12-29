@@ -3,6 +3,7 @@ package com.project.edlink.security;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -41,7 +42,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/student/materials/**").hasRole("STUDENT")
                         .requestMatchers("/api/student/materials/download/**").hasRole("STUDENT")
                         .requestMatchers("/api/admin/dashboard/**").hasRole("ADMIN")
-
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**",
+                                "/*.svg", "/*.png", "/*.jpg", "/favicon.ico").permitAll()
+                        .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
